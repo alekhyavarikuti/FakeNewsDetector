@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.card{
+    width:450px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#00ADB5;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>📝 Sign Up</h1>
+
+<form action="/register" method="POST">
+
+<input
+type="text"
+name="username"
+placeholder="Username"
+required
+>
+
+<input
+type="password"
+id="password"
+name="password"
+placeholder="Password"
+required
+>
+<ul id="rules">
+    <li id="length">Minimum 6 Characters</li>
+    <li id="capital">One Capital Letter</li>
+    <li id="number">One Number</li>
+    <li id="special">One Special Character</li>
+</ul>
+
+<button type="submit">
+Create Account
+</button>
+
+</form>
+
+</div>
+<script>
+
+let password = document.getElementById("password");
+
+password.addEventListener("keyup", function(){
+
+    let value = password.value;
+
+    document.getElementById("length").style.color =
+        value.length >= 6 ? "lime" : "red";
+
+    document.getElementById("capital").style.color =
+        /[A-Z]/.test(value) ? "lime" : "red";
+
+    document.getElementById("number").style.color =
+        /[0-9]/.test(value) ? "lime" : "red";
+
+    document.getElementById("special").style.color =
+        /[!@#$%^&*]/.test(value) ? "lime" : "red";
+
+});
+
+</script>
+</body>
+</html>

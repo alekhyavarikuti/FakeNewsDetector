@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            font-family:Arial;
+            color:white;
+            text-align:center;
+            padding-top:50px;
+        }
+
+        .container{
+            width:70%;
+            margin:auto;
+            background:#1e293b;
+            padding:30px;
+            border-radius:15px;
+        }
+
+        textarea{
+            width:90%;
+            height:200px;
+            padding:15px;
+            font-size:18px;
+            border-radius:10px;
+        }
+
+        button{
+            background:#00ADB5;
+            color:white;
+            border:none;
+            padding:15px 30px;
+            font-size:18px;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        h1{
+            color:#38bdf8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📰 Fake News Detector</h1>
+
+    <h3>Enter News Content Below</h3>
+
+    <form action="/predict" method="POST">
+
+        <textarea
+            name="news"
+            placeholder="Paste News Here..."
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze News
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
